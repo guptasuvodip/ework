@@ -226,6 +226,18 @@ resource "aws_eks_cluster" "main" {
     node_pools = ["general-purpose"]
     node_role_arn = aws_iam_role.eks_node_group.arn
   }
+  
+  kubernetes_network_config {
+    elastic_load_balancing {
+      enabled = true
+    }
+  }
+
+  storage_config {
+    block_storage {
+      enabled = true
+    }
+  }
 
   # Enable logging
   enabled_cluster_log_types = ["api", "audit", "authenticator", "controllerManager", "scheduler"]
