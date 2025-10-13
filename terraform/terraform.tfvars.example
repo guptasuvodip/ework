@@ -3,7 +3,7 @@
 
 # AWS Configuration
 aws_region = "us-west-2"
-environment = "dev"
+environment = "production"
 project_name = "ev-chargershare"
 cluster_name = "ev-chargershare-cluster"
 
@@ -18,21 +18,21 @@ ssl_certificate_arn = ""  # ARN of your SSL certificate
 
 # Security - CHANGE THESE IN PRODUCTION!
 jwt_secret = "your-super-secret-jwt-key-change-in-production"
-jwt_refresh_secret = "your-super-secret-refresh-key-change-in-production"
+jwt_refresh_secret = "vlHOERvxJdC52aXyyqzpXWlSv3Dj/rIj/cio9/VSJZ4="
 
 # Stripe Configuration (optional)
 stripe_secret_key = ""
 stripe_publishable_key = ""
 
 # AWS S3 Configuration (will use EKS node instance profile if not provided)
-aws_access_key_id = ""
-aws_secret_access_key = ""
+aws_access_key_id = "vlHOERvxJdC52aXyyqzpXWlSv3Dj/rIj/cio9/VSJZ4="
+aws_secret_access_key = "uvR+f579NBxsDpSPCLaXWNqEltzRllAqQFt/aOyA"
 
 # Email Configuration (optional)
-email_host = ""  # e.g., "smtp.gmail.com"
+email_host = "smtp.gmail.com"  # e.g., "smtp.gmail.com"
 email_port = "587"
-email_user = ""  # e.g., "your-email@gmail.com"
-email_password = ""  # App password for Gmail
+email_user = "guptasuvodip@gmail.com"  # e.g., "your-email@gmail.com"
+email_password = "ysry ipeo lwch xxoc"  # App password for Gmail
 
 # OpenCage API Key for geocoding (optional)
 opencage_api_key = ""
