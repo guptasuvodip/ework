@@ -94,7 +94,7 @@ jobs:
         working-directory: ./frontend
         run: npm run build
         env:
-            CI: false
+          CI: false
 
   # Job 3: Build and Push Docker Images
   build-and-push:
