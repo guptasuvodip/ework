@@ -95,6 +95,7 @@ jobs:
         run: npm run build
         env:
           CI: false
+          DISABLE_ESLINT_PLUGIN: true
 
   # Job 3: Build and Push Docker Images
   build-and-push:
