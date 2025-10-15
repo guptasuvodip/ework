@@ -27,7 +27,7 @@ spec:
         command: ['sh', '-c', 'until nc -z redis-service 6379; do echo "Waiting for Redis..."; sleep 5; done; echo "Redis is ready!"']
       containers:
       - name: backend
-        image: evchargershare-backend:latest  # This will be replaced by deployment script
+        image: 503775269438.dkr.ecr.us-west-2.amazonaws.com/ev-chargershare/backend:latest  # This will be replaced by deployment script
         ports:
         - containerPort: 5000
           name: http

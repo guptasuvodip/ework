@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: evchargershare-frontend:latest  # This will be replaced by deployment script
+        image: 503775269438.dkr.ecr.us-west-2.amazonaws.com/ev-chargershare/frontend:latest  # This will be replaced by deployment script
         ports:
         - containerPort: 80
           name: http

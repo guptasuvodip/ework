@@ -211,6 +211,13 @@ resource "aws_eks_cluster" "main" {
   name     = var.cluster_name
   role_arn = aws_iam_role.eks_cluster.arn
   version  = var.kubernetes_version
+   
+  bootstrap_self_managed_addons = false
+
+  access_config {
+    authentication_mode = "API_AND_CONFIG_MAP"
+  }
+
 
   vpc_config {
     subnet_ids              = concat(aws_subnet.public[*].id, aws_subnet.private[*].id)
@@ -250,6 +257,27 @@ resource "aws_eks_cluster" "main" {
     aws_iam_role_policy_attachment.eks_cluster_policy,
     aws_cloudwatch_log_group.eks_cluster,
   ]
+}
+
+resource "aws_eks_access_entry" "admin" {
+  cluster_name      = aws_eks_cluster.main.name
+  principal_arn     = data.aws_caller_identity.current.arn
+  kubernetes_groups = []
+  type              = "STANDARD"
+
+  depends_on = [aws_eks_cluster.main]
+}
+
+resource "aws_eks_access_policy_association" "admin" {
+  cluster_name  = aws_eks_cluster.main.name
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+  principal_arn = data.aws_caller_identity.current.arn
+
+  access_scope {
+    type = "cluster"
+  }
+
+  depends_on = [aws_eks_access_entry.admin]
 }
 
 # CloudWatch Log Group for EKS
@@ -296,31 +324,31 @@ resource "aws_iam_role_policy_attachment" "eks_container_registry_policy" {
 }
 
 # ECR Repository for application images
-resource "aws_ecr_repository" "backend" {
-  name                 = "${var.project_name}/backend"
-  image_tag_mutability = "MUTABLE"
+#resource "aws_ecr_repository" "backend" {
+#  name                 = "${var.project_name}/backend"
+#  image_tag_mutability = "MUTABLE"
 
-  image_scanning_configuration {
-    scan_on_push = true
-  }
+#  image_scanning_configuration {
+#    scan_on_push = true
+#  }
 
-  tags = {
-    Name = "${var.project_name}-backend"
-  }
-}
+#  tags = {
+#    Name = "${var.project_name}-backend"
+#  }
+#}
 
-resource "aws_ecr_repository" "frontend" {
-  name                 = "${var.project_name}/frontend"
-  image_tag_mutability = "MUTABLE"
+#resource "aws_ecr_repository" "frontend" {
+#  name                 = "${var.project_name}/frontend"
+#  image_tag_mutability = "MUTABLE"
 
-  image_scanning_configuration {
-    scan_on_push = true
-  }
+#  image_scanning_configuration {
+#    scan_on_push = true
+#  }
 
-  tags = {
-    Name = "${var.project_name}-frontend"
-  }
-}
+#  tags = {
+#    Name = "${var.project_name}-frontend"
+#  }
+#}
 
 # S3 Bucket for application assets
 resource "aws_s3_bucket" "app_assets" {
@@ -358,7 +386,7 @@ resource "aws_s3_bucket_public_access_block" "app_assets" {
 }
 
 resource "aws_s3_bucket_cors_configuration" "app_assets" {
-  bucket = aws_s3_bucket.app_assets.id
+    bucket = aws_s3_bucket.app_assets.id
 
   cors_rule {
     allowed_headers = ["*"]

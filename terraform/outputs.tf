@@ -68,25 +68,25 @@ output "nat_gateway_ids" {
 }
 
 # ECR Repository Information
-output "ecr_backend_repository_url" {
-  description = "URL of the ECR repository for backend"
-  value       = aws_ecr_repository.backend.repository_url
-}
+#output "ecr_backend_repository_url" {
+#  description = "URL of the ECR repository for backend"
+#  value       = aws_ecr_repository.backend.repository_url
+#}
 
-output "ecr_frontend_repository_url" {
-  description = "URL of the ECR repository for frontend"
-  value       = aws_ecr_repository.frontend.repository_url
-}
+#output "ecr_frontend_repository_url" {
+#  description = "URL of the ECR repository for frontend"
+#  value       = aws_ecr_repository.frontend.repository_url
+#}
 
-output "ecr_backend_registry_id" {
-  description = "Registry ID of the ECR repository for backend"
-  value       = aws_ecr_repository.backend.registry_id
-}
+#output "ecr_backend_registry_id" {
+#  description = "Registry ID of the ECR repository for backend"
+#  value       = aws_ecr_repository.backend.registry_id
+#}
 
-output "ecr_frontend_registry_id" {
-  description = "Registry ID of the ECR repository for frontend"
-  value       = aws_ecr_repository.frontend.registry_id
-}
+#output "ecr_frontend_registry_id" {
+#  description = "Registry ID of the ECR repository for frontend"
+#  value       = aws_ecr_repository.frontend.registry_id
+#}
 
 # S3 Bucket Information
 output "s3_bucket_name" {
